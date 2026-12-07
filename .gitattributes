@@ -1,0 +1,4 @@
+docs/** linguist-documentation
+.agents/** linguist-documentation
+*.md linguist-documentation
+*package-lock.json linguist-generated
