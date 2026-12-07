@@ -24,23 +24,21 @@ function App() {
   });
 
   const [formName, setFormName] = useState("");
-  const [formDept, setFormDept] = useState("Engineering");
+  const [formDept, setFormDept] = useState("Audio DSP & WebRTC");
   const [formColor, setFormColor] = useState("#0284c7");
   const [micTesting, setMicTesting] = useState(false);
   const [vuLevel, setVuLevel] = useState(0);
 
   // Mic test simulation
   useEffect(() => {
-    let interval;
-    if (micTesting) {
-      interval = setInterval(() => {
-        setVuLevel(Math.floor(25 + Math.random() * 65));
-      }, 100);
-    } else {
-      setVuLevel(0);
-    }
+    if (!micTesting) return undefined;
+    const interval = setInterval(() => {
+      setVuLevel(Math.floor(25 + Math.random() * 65));
+    }, 100);
     return () => clearInterval(interval);
   }, [micTesting]);
+
+  const activeVuLevel = micTesting ? vuLevel : 0;
 
   const handleRegister = (e) => {
     if (e) e.preventDefault();
@@ -358,13 +356,13 @@ function App() {
   // If worker is not logged in, render Worker Registration & Login Screen
   if (!worker) {
     return (
-      <div style={{ minHeight: "100vh", background: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
+      <main style={{ minHeight: "100vh", background: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
         <div style={{ background: "#1e293b", border: "2px solid #38bdf8", borderRadius: "14px", maxWidth: "560px", width: "100%", padding: "24px", color: "#f8fafc", boxShadow: "0 20px 50px rgba(0,0,0,0.8)" }}>
           <div style={{ textAlign: "center", marginBottom: "20px" }}>
             <span style={{ background: "#0284c7", color: "#fff", fontSize: "0.72rem", fontWeight: "bold", padding: "3px 10px", borderRadius: "9999px", textTransform: "uppercase" }}>
               🏢 ProxiSpeak Virtual Office
             </span>
-            <h2 style={{ margin: "10px 0 4px 0", fontSize: "1.6rem" }}>Office Worker Sign-In &amp; Registration</h2>
+            <h1 style={{ margin: "10px 0 4px 0", fontSize: "1.6rem", color: "#f8fafc" }}>Office Worker Sign-In &amp; Registration</h1>
             <p style={{ color: "#94a3b8", fontSize: "0.88rem", margin: 0 }}>Register your profile to enter the virtual office floor and connect with coworkers.</p>
           </div>
 
@@ -406,8 +404,9 @@ function App() {
 
           <form onSubmit={handleRegister}>
             <div style={{ marginBottom: "12px" }}>
-              <label style={{ display: "block", fontSize: "0.8rem", fontWeight: "bold", marginBottom: "4px" }}>Full Name *</label>
+              <label htmlFor="worker-full-name" style={{ display: "block", fontSize: "0.8rem", fontWeight: "bold", marginBottom: "4px" }}>Full Name *</label>
               <input
+                id="worker-full-name"
                 type="text"
                 required
                 value={formName}
@@ -418,8 +417,9 @@ function App() {
             </div>
 
             <div style={{ marginBottom: "12px" }}>
-              <label style={{ display: "block", fontSize: "0.8rem", fontWeight: "bold", marginBottom: "4px" }}>Department</label>
+              <label htmlFor="worker-department" style={{ display: "block", fontSize: "0.8rem", fontWeight: "bold", marginBottom: "4px" }}>Department</label>
               <select
+                id="worker-department"
                 value={formDept}
                 onChange={(e) => setFormDept(e.target.value)}
                 style={{ width: "100%", background: "#0f172a", border: "1px solid #334155", borderRadius: "6px", padding: "9px 12px", color: "#fff", boxSizing: "border-box" }}
@@ -433,19 +433,30 @@ function App() {
             </div>
 
             <div style={{ marginBottom: "16px" }}>
-              <label style={{ display: "block", fontSize: "0.8rem", fontWeight: "bold", marginBottom: "4px" }}>Avatar Color</label>
-              <div style={{ display: "flex", gap: "8px" }}>
-                {["#0284c7", "#10b981", "#8b5cf6", "#f59e0b", "#f43f5e", "#06b6d4"].map((c) => (
-                  <div
-                    key={c}
-                    onClick={() => setFormColor(c)}
+              <span id="avatar-color-label" style={{ display: "block", fontSize: "0.8rem", fontWeight: "bold", marginBottom: "4px" }}>Avatar Color</span>
+              <div role="group" aria-labelledby="avatar-color-label" style={{ display: "flex", gap: "8px" }}>
+                {[
+                  { hex: "#0284c7", name: "Blue" },
+                  { hex: "#10b981", name: "Emerald" },
+                  { hex: "#8b5cf6", name: "Violet" },
+                  { hex: "#f59e0b", name: "Amber" },
+                  { hex: "#f43f5e", name: "Rose" },
+                  { hex: "#06b6d4", name: "Cyan" },
+                ].map((c) => (
+                  <button
+                    key={c.hex}
+                    type="button"
+                    aria-label={`Select ${c.name} avatar color`}
+                    aria-pressed={formColor === c.hex}
+                    onClick={() => setFormColor(c.hex)}
                     style={{
                       width: "28px",
                       height: "28px",
+                      padding: 0,
                       borderRadius: "50%",
-                      background: c,
+                      background: c.hex,
                       cursor: "pointer",
-                      border: formColor === c ? "3px solid #fff" : "2px solid transparent",
+                      border: formColor === c.hex ? "3px solid #fff" : "2px solid transparent",
                     }}
                   />
                 ))}
@@ -460,8 +471,15 @@ function App() {
               >
                 {micTesting ? "🛑 Stop Mic Test" : "🎙️ Test Mic Input"}
               </button>
-              <div style={{ width: "80px", height: "8px", background: "#1e293b", borderRadius: "4px", overflow: "hidden" }}>
-                <div style={{ width: `${vuLevel}%`, height: "100%", background: "#10b981", transition: "width 0.1s" }} />
+              <div
+                role="progressbar"
+                aria-label="Microphone test level"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={activeVuLevel}
+                style={{ width: "80px", height: "8px", background: "#1e293b", borderRadius: "4px", overflow: "hidden" }}
+              >
+                <div style={{ width: `${activeVuLevel}%`, height: "100%", background: "#10b981", transition: "width 0.1s" }} />
               </div>
             </div>
 
@@ -483,7 +501,7 @@ function App() {
             </button>
           </form>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -512,6 +530,7 @@ function App() {
 
       <canvas
         ref={canvasRef}
+        aria-label="2D Virtual Office floor map"
         width={800}
         height={500}
         style={{

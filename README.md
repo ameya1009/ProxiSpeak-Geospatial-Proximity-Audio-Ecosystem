@@ -14,7 +14,7 @@ Remote collaboration tools (like Zoom) force users into rigid "rooms" where only
 | Member | Role | Key Module Owned | Folder | Branch |
 | :--- | :--- | :--- | :--- | :--- |
 | **Ameya** | **Team Lead; WebRTC client & audio** | Spatial Audio Mixer (Web Audio API) & WebRTC client; repo, CI, merges | `client/audio/` | `Ameya's-branch` |
-| **Abhishek** | Backend | Signaling Server (Node.js, Express, Socket.io); Redis scaling | `server/signaling/` | `Abhishek-backend` |
+| **Abhishek** | Backend | Signaling Server (Node.js, Express, Socket.io) | `backend/` | `Abhishek-backend` |
 | **Milind** | Database | Geospatial Engine (MongoDB `$near` & `$geoWithin`); room persistence | `server/geo/` | `Milind-database` |
 | **Harpreet** | Frontend | 2D Virtual World (React & HTML5 Canvas) | `client/world/` | `Harpreet---frontend` |
 
@@ -32,10 +32,38 @@ node scripts/check_progress.js
 
 ---
 
-## Infrastructure Setup (10-11 Oct Kickoff)
+## Local Setup, Scripts & Verification
 
-To start the database and caching services:
+### Root Ecosystem & Unified Server
+```bash
+# Run the 32-suite audio, geospatial, TLS, and integration test suite
+npm test
 
+# Audit task-sheet & branch progress
+npm run progress
+
+# Start the unified HTTPS/HTTP server (serves Virtual Office at / and diagnostics at /hub)
+npm start
+```
+
+### Frontend 2D World (`client/world/`)
+```bash
+cd client/world
+npm ci
+npm run lint
+npm run build
+npm run dev
+```
+
+### Backend Signaling & Location API (`backend/`)
+```bash
+cd backend
+npm ci
+npm test
+npm start
+```
+
+### Database Services (Optional Docker)
 ```bash
 docker-compose up -d
 ```

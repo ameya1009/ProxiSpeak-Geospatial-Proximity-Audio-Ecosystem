@@ -22,5 +22,18 @@ jobs:
       - name: Verify Branch Progress & Safety
         run: node scripts/check_progress.js
 
-      - name: Run Tests
-        run: node scripts/run_tests.js
+      - name: Run Root Spatial & Integration Tests
+        run: npm test
+
+      - name: Install & Test Backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm test
+
+      - name: Install, Lint & Build Client World
+        working-directory: client/world
+        run: |
+          npm ci
+          npm run lint
+          npm run build
