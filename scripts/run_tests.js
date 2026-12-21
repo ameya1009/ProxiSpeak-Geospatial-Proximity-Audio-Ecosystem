@@ -1282,6 +1282,22 @@ async function runWorkerRegistrationAndAuthTest() {
   console.log('✔ Test 32: Office Worker Registration, Profile Management & Onboarding Flow: OK');
 }
 
+// --- Test 33: Client World Accessibility (Reduced Motion, Focus Visible & Skip Link) ---
+function runClientWorldA11yTest() {
+  const fs = require('fs');
+  const path = require('path');
+  const css = fs.readFileSync(path.join(__dirname, '../client/world/src/index.css'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '../client/world/src/App.jsx'), 'utf8');
+
+  assert.match(css, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/i, 'client/world/src/index.css includes prefers-reduced-motion');
+  assert.match(css, /:focus-visible/, 'client/world/src/index.css includes :focus-visible');
+  assert.match(css, /\.skip-link:focus-visible/, 'client/world/src/index.css includes .skip-link:focus-visible');
+  assert.match(app, /href="#main-content"/, 'client/world/src/App.jsx includes skip link to #main-content');
+  assert.match(app, /<main[^>]*\bid="main-content"/, 'client/world/src/App.jsx includes <main id="main-content">');
+
+  console.log('✔ Test 33: Client World reduced-motion, focus-visible, skip-link & <main> landmark: OK');
+}
+
 async function runAll() {
   await runWebRTCLifecycleTest();
   await runProximityIntegrationTest();
@@ -1302,7 +1318,8 @@ async function runAll() {
   runLoadTestHarnessTest();
   await runFullStackEcosystemIntegrationTest();
   await runWorkerRegistrationAndAuthTest();
-  console.log('\nAll 32 audio spike, SpatialAudioMixer, 3D HRTF, WebRTCManager, ProximityIntegration, DistanceGainNode, ConnectionCapper, ObstacleAttenuation, Geospatial Engine, HTTPS, Load Test, Full-Stack Integration, and Office Worker Registration assertions passed cleanly.');
+  runClientWorldA11yTest();
+  console.log('\nAll 33 audio spike, SpatialAudioMixer, 3D HRTF, WebRTCManager, ProximityIntegration, DistanceGainNode, ConnectionCapper, ObstacleAttenuation, Geospatial Engine, HTTPS, Load Test, Full-Stack Integration, Office Worker Registration, and Client World A11y assertions passed cleanly.');
 }
 
 runAll().catch((err) => {

@@ -356,7 +356,9 @@ function App() {
   // If worker is not logged in, render Worker Registration & Login Screen
   if (!worker) {
     return (
-      <main style={{ minHeight: "100vh", background: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
+      <>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <main id="main-content" tabIndex={-1} style={{ minHeight: "100vh", background: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
         <div style={{ background: "#1e293b", border: "2px solid #38bdf8", borderRadius: "14px", maxWidth: "560px", width: "100%", padding: "24px", color: "#f8fafc", boxShadow: "0 20px 50px rgba(0,0,0,0.8)" }}>
           <div style={{ textAlign: "center", marginBottom: "20px" }}>
             <span style={{ background: "#0284c7", color: "#fff", fontSize: "0.72rem", fontWeight: "bold", padding: "3px 10px", borderRadius: "9999px", textTransform: "uppercase" }}>
@@ -502,11 +504,14 @@ function App() {
           </form>
         </div>
       </main>
+      </>
     );
   }
 
   return (
-    <main style={{ textAlign: "center", fontFamily: "Arial, sans-serif", padding: "16px", background: "#0f172a", minHeight: "100vh", color: "#f8fafc" }}>
+    <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <main id="main-content" tabIndex={-1} style={{ textAlign: "center", fontFamily: "Arial, sans-serif", padding: "16px", background: "#0f172a", minHeight: "100vh", color: "#f8fafc" }}>
       <div style={{ maxWidth: "800px", margin: "0 auto 12px auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
         <div>
           <h1 style={{ color: "#38bdf8", margin: 0, fontSize: "1.5rem" }}>🏢 ProxiSpeak Office</h1>
@@ -570,6 +575,7 @@ function App() {
         Backend Sync Status: <strong style={{ color: "#10b981" }}>{syncStatus}</strong>
       </p>
     </main>
+    </>
   );
 }
 
