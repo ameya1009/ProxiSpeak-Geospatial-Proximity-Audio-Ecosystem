@@ -1291,6 +1291,7 @@ function runClientWorldA11yTest() {
 
   assert.match(css, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/i, 'client/world/src/index.css includes prefers-reduced-motion');
   assert.match(css, /:focus-visible/, 'client/world/src/index.css includes :focus-visible');
+  assert.match(css, /main\[tabindex="-1"\]:focus-visible\s*\{[\s\S]*?outline-offset:\s*-2px/i, 'client/world/src/index.css keeps <main> focus ring inside viewport');
   assert.match(css, /\.skip-link:focus-visible/, 'client/world/src/index.css includes .skip-link:focus-visible');
   assert.match(app, /href="#main-content"/, 'client/world/src/App.jsx includes skip link to #main-content');
   assert.match(app, /<main[^>]*\bid="main-content"/, 'client/world/src/App.jsx includes <main id="main-content">');

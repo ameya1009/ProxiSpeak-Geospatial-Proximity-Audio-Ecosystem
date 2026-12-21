@@ -375,6 +375,7 @@ function App() {
             {PRESET_WORKERS.map((p) => (
               <button
                 key={p.workerId}
+                type="button"
                 onClick={() => handleQuickJoin(p)}
                 style={{
                   background: "#0f172a",
@@ -525,6 +526,7 @@ function App() {
             <span style={{ color: "#94a3b8", fontSize: "0.75rem" }}>({worker.department.split("&")[0]})</span>
           </div>
           <button
+            type="button"
             onClick={handleLogout}
             style={{ background: "#334155", color: "#fff", border: "none", borderRadius: "6px", padding: "6px 12px", cursor: "pointer", fontSize: "0.75rem" }}
           >
@@ -551,6 +553,7 @@ function App() {
 
       <div style={{ maxWidth: "800px", margin: "10px auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <button
+          type="button"
           onClick={() => setIsMuted(!isMuted)}
           style={{
             padding: "8px 16px",
